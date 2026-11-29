@@ -338,6 +338,113 @@
       }
       .toast.show{opacity:1;transform:translate(-50%,0)}
 
+      /* ---------- Efectos portados de las librerías UI ---------- */
+      /* RareUI: botón líquido con gotas que se fusionan (goo) */
+      .liquid-wrap{position:relative;display:inline-flex;filter:url(#goo)}
+      .liquid-wrap .btn{position:relative;z-index:2}
+      .goo-blob{position:absolute;top:50%;width:34px;height:34px;border-radius:50%;background:var(--accent);z-index:1;pointer-events:none;opacity:0}
+      .liquid-wrap:hover .goo-blob{opacity:1;animation:gooFloat 1.6s ease-in-out infinite}
+      .goo-blob.b1{left:12%;animation-delay:0s}
+      .goo-blob.b2{left:46%;animation-delay:.25s;width:26px;height:26px}
+      .goo-blob.b3{left:74%;animation-delay:.5s}
+      @keyframes gooFloat{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-115%) scale(.82)}}
+      /* RareUI + Aceternity: cards con spotlight que sigue el cursor y tilt 3D */
+      .dish{position:relative;transform-style:preserve-3d;will-change:transform}
+      .dish::before{
+        content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
+        background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,90,38,.16),transparent 45%);
+        opacity:0;transition:opacity .35s ease;
+      }
+      .dish:hover::before{opacity:1}
+      .dish .body{position:relative;z-index:2}
+      .dish .pop-badge{
+        position:absolute;top:.8rem;right:.8rem;z-index:3;background:var(--pine);color:var(--paper);
+        font-size:.75rem;font-weight:700;padding:.32rem .65rem;border-radius:999px;opacity:0;transform:translateY(-6px) scale(.9);
+        transition:opacity .3s ease,transform .35s cubic-bezier(.34,1.8,.5,1);
+      }
+      .dish.in-cart .pop-badge{opacity:1;transform:none}
+      /* Motion: rebote con física de resorte en píldora y total */
+      @keyframes springPop{0%{transform:scale(1)}35%{transform:scale(1.22)}60%{transform:scale(.94)}80%{transform:scale(1.06)}100%{transform:scale(1)}}
+      .spring-pop{animation:springPop .55s cubic-bezier(.34,1.6,.5,1) both}
+      @keyframes stepPop{0%{transform:scale(.6)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+      .step-pop{animation:stepPop .38s cubic-bezier(.34,1.8,.5,1) both}
+      /* Magic UI: borde con brillo animado en la tarjeta de lealtad */
+      .loyal-card{isolation:isolate}
+      .loyal-card::after{
+        content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;z-index:3;pointer-events:none;
+        background:conic-gradient(from var(--shine,0deg),transparent 0 70%,rgba(255,140,90,.95) 82%,transparent 94%);
+        -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+        animation:shineSpin 4.5s linear infinite;
+      }
+      @property --shine{syntax:"<angle>";initial-value:0deg;inherits:false}
+      @keyframes shineSpin{to{--shine:360deg}}
+      /* Buscador del menú (Mantine / HeroUI input) */
+      .menu-tools{display:grid;gap:.9rem;margin-bottom:1.3rem}
+      @media (min-width:720px){.menu-tools{grid-template-columns:1fr auto;align-items:center}}
+      .searchbox{position:relative}
+      .searchbox svg{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--ink-soft);pointer-events:none}
+      .searchbox input{
+        width:100%;border-radius:999px;border:1.5px solid var(--pine);background:var(--card);color:var(--ink);
+        padding:.75rem 1rem .75rem 2.7rem;font-size:1rem;min-height:3rem;
+      }
+      .searchbox input:focus{outline:3px solid rgba(255,90,38,.45);outline-offset:1px}
+      .no-results{display:none;background:var(--card);border:1.5px dashed var(--line);border-radius:var(--radius);padding:1.6rem;text-align:center;color:var(--ink-soft)}
+      .no-results.show{display:block}
+      /* Chips de personalización (HeroUI / Mantine segmented) */
+      .opt-group{margin-top:.4rem}
+      .opt-group>span{display:block;font-weight:600;font-size:.92rem;margin-bottom:.45rem;color:rgba(238,240,232,.9)}
+      .opt-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+      .opt-chips button{
+        border-radius:999px;border:1.5px solid var(--line-light);background:transparent;color:var(--paper);
+        font-weight:600;font-size:.9rem;padding:.5rem .95rem;cursor:pointer;min-height:2.75rem;
+        transition:background .25s ease,border-color .25s ease,transform .2s cubic-bezier(.34,1.8,.5,1);
+      }
+      .opt-chips button:active{transform:scale(.94)}
+      .opt-chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+      /* Selector visual de mesa (reserva interactiva) */
+      .mesa-picker{margin-top:.2rem}
+      .mesa-picker>span{display:block;font-weight:600;font-size:.92rem;margin-bottom:.5rem}
+      .mesas{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+      .mesas button{
+        border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:.6rem .3rem;cursor:pointer;min-height:3.4rem;
+        font-weight:700;color:var(--pine);display:grid;place-items:center;gap:.15rem;font-size:.92rem;
+        transition:border-color .25s ease,background .25s ease,transform .2s cubic-bezier(.34,1.8,.5,1);
+      }
+      .mesas button small{font-weight:500;color:var(--ink-soft);font-size:.75rem}
+      .mesas button:active{transform:scale(.95)}
+      .mesas button[aria-pressed="true"]{background:var(--pine);color:var(--paper);border-color:var(--pine)}
+      .mesas button[aria-pressed="true"] small{color:rgba(238,240,232,.7)}
+      .mesas button:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+      /* Drawer del pedido (Base UI / Radix dialog) */
+      .drawer-backdrop{
+        position:fixed;inset:0;background:rgba(11,23,18,.55);z-index:90;opacity:0;pointer-events:none;transition:opacity .3s ease;
+      }
+      .drawer-backdrop.open{opacity:1;pointer-events:auto}
+      .drawer{
+        position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);z-index:95;background:var(--pine);color:var(--paper);
+        transform:translateX(105%);transition:transform .5s cubic-bezier(.32,1.25,.36,1);display:flex;flex-direction:column;
+        box-shadow:-24px 0 50px rgba(11,23,18,.4);
+      }
+      .drawer.open{transform:none}
+      .drawer header{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.3rem;border-bottom:1px solid var(--line-light)}
+      .drawer header b{font-family:var(--font-d);font-size:1.3rem}
+      .drawer header button{background:rgba(238,240,232,.1);border:0;color:var(--paper);width:2.75rem;height:2.75rem;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+      .drawer header button svg{width:19px;height:19px}
+      .drawer .d-body{flex:1;overflow-y:auto;padding:0 1.3rem}
+      .drawer .d-foot{padding:1.2rem 1.3rem calc(1.2rem + env(safe-area-inset-bottom));border-top:1px solid var(--line-light);display:grid;gap:.8rem}
+      .drawer .d-foot .cart-total{margin:0;padding:0;border:0}
+      #particleCanvas{position:fixed;inset:0;z-index:120;pointer-events:none}
+      .fly-dot{position:fixed;z-index:119;width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid #fff;pointer-events:none;box-shadow:0 6px 16px rgba(20,38,30,.35)}
+      .stamp{cursor:pointer;background:none;font:inherit}
+      .stamp:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+      .progress-track{height:10px;border-radius:999px;background:rgba(238,240,232,.15);overflow:hidden;position:relative;margin-top:1rem}
+      .progress-fill{height:100%;width:0;border-radius:999px;background:var(--accent);transition:width 1.1s cubic-bezier(.22,1.4,.36,1)}
+      @media (prefers-reduced-motion:reduce){
+        .goo-blob,.loyal-card::after{animation:none}
+        .drawer,.drawer-backdrop,.progress-fill{transition:none}
+        .dish{transform:none!important}
+      }
+
       /* ---------- Animaciones ---------- */
       @keyframes heroZoom{from{transform:scale(1.09)}to{transform:scale(1)}}
       @keyframes marquee{to{transform:translateX(-50%)}}
@@ -354,6 +461,8 @@
     </style>
   </head>
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/><feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter></defs></svg>
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
     <!-- Navegación en píldoras: una sola fila horizontal con scroll -->
     <header class="topbar">
       <nav class="pillnav" aria-label="Secciones">
@@ -389,10 +498,13 @@
         <h1>Café de <em>especialidad</em>, sin filas.</h1>
         <p>Espresso, métodos y pan dulce recién horneado. Revisa el menú, arma tu pedido y mándalo por WhatsApp: lo tenemos listo cuando llegues.</p>
         <div class="ctas">
-          <a class="btn btn-accent" href="#menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-            Ver el menú
-          </a>
+          <span class="liquid-wrap">
+            <span class="goo-blob b1" aria-hidden="true"></span><span class="goo-blob b2" aria-hidden="true"></span><span class="goo-blob b3" aria-hidden="true"></span>
+            <a class="btn btn-accent" href="#menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+              Ver el menú
+            </a>
+          </span>
           <a class="btn btn-ghost" href="#reserva">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
             Reservar mesa
@@ -429,13 +541,20 @@
           <h2>El menú, <em>directo y sin vueltas</em></h2>
           <p>Toca el botón de cada bebida o pan para sumarlo a tu pedido. Puedes ajustar cantidades aquí o en el armador.</p>
         </div>
-        <div class="filters reveal" role="group" aria-label="Filtrar el menú">
-          <button type="button" data-filter="all" aria-pressed="true">Todo</button>
-          <button type="button" data-filter="calientes" aria-pressed="false">Calientes</button>
-          <button type="button" data-filter="frios" aria-pressed="false">Fríos</button>
-          <button type="button" data-filter="pan" aria-pressed="false">Pan dulce</button>
+        <div class="menu-tools reveal">
+          <div class="searchbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="menuSearch" type="search" placeholder="Busca tu antojo: latte, croissant, frío…" aria-label="Buscar en el menú" />
+          </div>
+          <div class="filters" role="group" aria-label="Filtrar el menú" style="margin:0">
+            <button type="button" data-filter="all" aria-pressed="true">Todo</button>
+            <button type="button" data-filter="calientes" aria-pressed="false">Calientes</button>
+            <button type="button" data-filter="frios" aria-pressed="false">Fríos</button>
+            <button type="button" data-filter="pan" aria-pressed="false">Pan dulce</button>
+          </div>
         </div>
         <div class="menu-grid" id="menuGrid"></div>
+        <p class="no-results" id="noResults">Nada con ese nombre por aquí. Prueba con “latte”, “té” o revisa todo el menú.</p>
       </div>
     </section>
 
@@ -465,9 +584,34 @@
                 <label for="custName">Tu nombre</label>
                 <input id="custName" type="text" autocomplete="name" placeholder="¿A nombre de quién lo preparamos?" />
               </div>
+              <div class="opt-group" data-opt-group="Leche">
+                <span>Leche (para tus bebidas)</span>
+                <div class="opt-chips">
+                  <button type="button" aria-pressed="true">Entera</button>
+                  <button type="button" aria-pressed="false">Deslactosada</button>
+                  <button type="button" aria-pressed="false">Avena</button>
+                  <button type="button" aria-pressed="false">Almendra</button>
+                  <button type="button" aria-pressed="false">Sin leche</button>
+                </div>
+              </div>
+              <div class="opt-group" data-opt-group="Dulzor">
+                <span>Dulzor</span>
+                <div class="opt-chips">
+                  <button type="button" aria-pressed="false">Sin azúcar</button>
+                  <button type="button" aria-pressed="true">Normal</button>
+                  <button type="button" aria-pressed="false">Doble dulzor</button>
+                </div>
+              </div>
+              <div class="opt-group" data-opt-group="Para">
+                <span>¿Para llevar o para aquí?</span>
+                <div class="opt-chips">
+                  <button type="button" aria-pressed="false">Para aquí</button>
+                  <button type="button" aria-pressed="true">Para llevar</button>
+                </div>
+              </div>
               <div class="field">
                 <label for="custNotes">Notas para la barra (opcional)</label>
-                <textarea id="custNotes" placeholder="Sin azúcar, leche de avena, para llevar…"></textarea>
+                <textarea id="custNotes" placeholder="Poco hielo, extra caliente, para las 10:30…"></textarea>
               </div>
               <p class="form-error" id="orderError">Agrega al menos un producto del menú para enviar tu pedido.</p>
               <button class="btn btn-accent wa-send" type="submit">
@@ -502,9 +646,10 @@
                 <span class="stamp on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a3 3 0 1 1 0 6h-1M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg></span>
                 <span class="stamp on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a3 3 0 1 1 0 6h-1M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg></span>
                 <span class="stamp on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a3 3 0 1 1 0 6h-1M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg></span>
-                <span class="stamp next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a3 3 0 1 1 0 6h-1M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg></span>
+                <button type="button" class="stamp next" id="nextStamp" aria-label="Vista previa del quinto sello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a3 3 0 1 1 0 6h-1M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><path d="M7 2v2M11 2v2M15 2v2"/></svg></button>
               </div>
-              <p>Vas en <b>4 de 5</b>. Te falta <b>1 visita</b> para tu café gratis.</p>
+              <p>Vas en <b>4 de 5</b>. Te falta <b>1 visita</b> para tu café gratis. Toca el sello vacío y mira qué pasa en tu próxima visita.</p>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="loyalProgress"></div></div>
               <div class="lc-num">•••• •••• 2026</div>
             </div>
             <div class="wallet-btns">
@@ -611,6 +756,17 @@
                 </select>
               </div>
             </div>
+            <div class="mesa-picker">
+              <span>Elige tu mesa en el plano</span>
+              <div class="mesas" id="mesaGrid" role="group" aria-label="Elegir mesa">
+                <button type="button" data-mesa="Mesa 1 · Ventana" aria-pressed="false">Mesa 1<small>Ventana · 2 pers.</small></button>
+                <button type="button" data-mesa="Mesa 2 · Ventana" aria-pressed="false">Mesa 2<small>Ventana · 4 pers.</small></button>
+                <button type="button" data-mesa="Mesa 3 · Interior" aria-pressed="false">Mesa 3<small>Interior · 4 pers.</small></button>
+                <button type="button" data-mesa="Mesa 4 · Terraza" aria-pressed="false">Mesa 4<small>Terraza · 2 pers.</small></button>
+                <button type="button" data-mesa="Mesa 5 · Terraza" aria-pressed="true">Mesa 5<small>Terraza · 6 pers.</small></button>
+                <button type="button" disabled>Mesa 6<small>Ocupada</small></button>
+              </div>
+            </div>
             <div class="field">
               <label for="resNotes">Algo que debamos saber (opcional)</label>
               <textarea id="resNotes" placeholder="Cumpleaños, silla para bebé, reunión de trabajo…"></textarea>
@@ -654,6 +810,25 @@
       </div>
     </div>
 
+    <!-- Drawer del pedido -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="cartDrawer" aria-label="Tu pedido" aria-hidden="true">
+      <header>
+        <b>Tu pedido</b>
+        <button type="button" id="drawerClose" aria-label="Cerrar pedido">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="d-body">
+        <p class="cart-empty" id="drawerEmpty">Todavía no agregas nada. Revisa el menú y toca el botón + de lo que se te antoje.</p>
+        <div id="drawerLines"></div>
+      </div>
+      <div class="d-foot">
+        <div class="cart-total"><span>Total</span><b id="drawerTotal">$0</b></div>
+        <a class="btn btn-accent wa-send" href="#pedido" id="drawerGo" style="margin:0">Completar datos y enviar</a>
+      </div>
+    </aside>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
@@ -688,6 +863,7 @@
           card.className = "dish reveal";
           card.dataset.cat = item.cat;
           card.innerHTML =
+            '<span class="pop-badge" data-badge="' + item.id + '">En tu pedido</span>' +
             '<div class="ph"><img src="' + item.img + '" alt="' + item.alt + '" loading="lazy" /></div>' +
             '<div class="body">' +
               "<h3>" + item.name + "</h3>" +
@@ -729,32 +905,60 @@
         return { count: count, total: total };
       }
 
+      /* Motion: contador del total con física de resorte (sobreimpulso) */
+      var displayedTotal = 0, totalVel = 0, totalTarget = 0, totalRaf = null;
+      function springTotal(){
+        var stiffness = 0.14, damping = 0.72;
+        totalVel += (totalTarget - displayedTotal) * stiffness;
+        totalVel *= damping;
+        displayedTotal += totalVel;
+        if(Math.abs(totalTarget - displayedTotal) < 0.6 && Math.abs(totalVel) < 0.6){ displayedTotal = totalTarget; }
+        var txt = money(Math.round(displayedTotal));
+        document.getElementById("cartTotal").textContent = txt;
+        document.getElementById("drawerTotal").textContent = txt;
+        document.getElementById("stickyTotal").textContent = txt;
+        if(displayedTotal !== totalTarget){ totalRaf = requestAnimationFrame(springTotal); } else { totalRaf = null; }
+      }
+      function kickTotal(){
+        if(totalRaf) cancelAnimationFrame(totalRaf);
+        totalRaf = requestAnimationFrame(springTotal);
+        var ct = document.getElementById("cartTotal");
+        ct.classList.remove("spring-pop"); void ct.offsetWidth; ct.classList.add("spring-pop");
+      }
+
+      function lineHTML(id){
+        var item = MENU.find(function(m){ return m.id === id; });
+        return '<div class="info"><b>' + item.name + "</b><span>" + money(item.price) + " c/u</span></div>" +
+          '<span class="stepper light">' +
+            '<button type="button" data-act="dec" data-id="' + id + '" aria-label="Quitar uno de ' + item.name + '">' + minusSVG + "</button>" +
+            '<span class="qty">' + cart[id] + "</span>" +
+            '<button type="button" data-act="inc" data-id="' + id + '" aria-label="Agregar uno más de ' + item.name + '">' + plusSVG + "</button>" +
+          "</span>" +
+          '<span class="line-total">' + money(item.price * cart[id]) + "</span>";
+      }
+
       function renderCart(){
         var lines = document.getElementById("cartLines");
+        var dLines = document.getElementById("drawerLines");
         var empty = document.getElementById("cartEmpty");
         var t = cartTotals();
-        lines.innerHTML = "";
+        lines.innerHTML = ""; dLines.innerHTML = "";
         var ids = Object.keys(cart).filter(function(id){ return cart[id] > 0; });
         empty.style.display = ids.length ? "none" : "block";
+        document.getElementById("drawerEmpty").style.display = ids.length ? "none" : "block";
         ids.forEach(function(id){
-          var item = MENU.find(function(m){ return m.id === id; });
-          var line = document.createElement("div");
-          line.className = "cart-line";
-          line.innerHTML =
-            '<div class="info"><b>' + item.name + "</b><span>" + money(item.price) + " c/u</span></div>" +
-            '<span class="stepper light">' +
-              '<button type="button" data-act="dec" data-id="' + id + '" aria-label="Quitar uno de ' + item.name + '">' + minusSVG + "</button>" +
-              '<span class="qty">' + cart[id] + "</span>" +
-              '<button type="button" data-act="inc" data-id="' + id + '" aria-label="Agregar uno más de ' + item.name + '">' + plusSVG + "</button>" +
-            "</span>" +
-            '<span class="line-total">' + money(item.price * cart[id]) + "</span>";
-          lines.appendChild(line);
+          var line = document.createElement("div"); line.className = "cart-line"; line.innerHTML = lineHTML(id); lines.appendChild(line);
+          var dline = document.createElement("div"); dline.className = "cart-line"; dline.innerHTML = lineHTML(id); dLines.appendChild(dline);
         });
-        document.getElementById("cartTotal").textContent = money(t.total);
+        document.querySelectorAll(".dish").forEach(function(card){
+          var stepper = card.querySelector("[data-stepper]");
+          var inCart = stepper && (cart[stepper.dataset.stepper] || 0) > 0;
+          card.classList.toggle("in-cart", !!inCart);
+        });
+        totalTarget = t.total; kickTotal();
         document.getElementById("cartCount").textContent = t.count;
         document.getElementById("stickyCount").textContent = t.count + (t.count === 1 ? " producto" : " productos");
-        document.getElementById("stickyTotal").textContent = money(t.total);
-        document.getElementById("stickyBar").classList.toggle("show", t.count > 0);
+        document.getElementById("stickyBar").classList.toggle("show", t.count > 0 && !document.getElementById("cartDrawer").classList.contains("open"));
       }
 
       function setQty(id, qty){
@@ -763,26 +967,153 @@
         renderCart();
       }
 
+      /* RareUI: partículas al agregar (canvas, granos y chispas en la paleta) */
+      var pCanvas = document.getElementById("particleCanvas"), pCtx = pCanvas.getContext("2d"), particles = [], pRunning = false;
+      function sizeCanvas(){ pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight; }
+      sizeCanvas(); window.addEventListener("resize", sizeCanvas);
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function burst(x, y, n){
+        if(reduceMotion) return;
+        var colors = ["#ff5a26","#14261e","#d63f10","#e9b44c"];
+        for(var i = 0; i < (n || 16); i++){
+          var a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5;
+          particles.push({ x:x, y:y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp - 2, life:1, decay:.016 + Math.random()*.014, size:2.5 + Math.random()*4, color:colors[i % colors.length], round:Math.random() > .4 });
+        }
+        if(!pRunning){ pRunning = true; requestAnimationFrame(pTick); }
+      }
+      function pTick(){
+        pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+        particles = particles.filter(function(p){ return p.life > 0; });
+        particles.forEach(function(p){
+          p.x += p.vx; p.y += p.vy; p.vy += .16; p.vx *= .985; p.life -= p.decay;
+          pCtx.globalAlpha = Math.max(p.life, 0); pCtx.fillStyle = p.color;
+          pCtx.beginPath();
+          if(p.round){ pCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2); } else { pCtx.rect(p.x - p.size/2, p.y - p.size/2, p.size, p.size * .7); }
+          pCtx.fill();
+        });
+        pCtx.globalAlpha = 1;
+        if(particles.length){ requestAnimationFrame(pTick); } else { pRunning = false; pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height); }
+      }
+      /* Vuelo del producto a la píldora del pedido */
+      function flyToCart(fromEl){
+        if(reduceMotion || !fromEl) return;
+        var pill = document.getElementById("cartPill");
+        var a = fromEl.getBoundingClientRect(), b = pill.getBoundingClientRect();
+        var dot = document.createElement("span"); dot.className = "fly-dot";
+        dot.style.left = (a.left + a.width/2 - 10) + "px"; dot.style.top = (a.top + a.height/2 - 10) + "px";
+        document.body.appendChild(dot);
+        var dx = (b.left + b.width/2) - (a.left + a.width/2), dy = (b.top + b.height/2) - (a.top + a.height/2);
+        dot.animate([
+          { transform:"translate(0,0) scale(1)", opacity:1 },
+          { transform:"translate(" + dx*.5 + "px," + (dy - 90) + "px) scale(.85)", opacity:1, offset:.55 },
+          { transform:"translate(" + dx + "px," + dy + "px) scale(.3)", opacity:.6 }
+        ], { duration:650, easing:"cubic-bezier(.3,.7,.4,1)" }).onfinish = function(){
+          dot.remove();
+          pill.classList.remove("spring-pop"); void pill.offsetWidth; pill.classList.add("spring-pop");
+        };
+      }
+
       document.addEventListener("click", function(e){
         var btn = e.target.closest("button[data-act]");
         if(!btn) return;
         var id = btn.dataset.id;
         var q = cart[id] || 0;
         if(btn.dataset.act === "dec"){ setQty(id, q - 1); }
-        else { setQty(id, q + 1); }
+        else {
+          setQty(id, q + 1);
+          btn.classList.remove("step-pop"); void btn.offsetWidth; btn.classList.add("step-pop");
+          var r = btn.getBoundingClientRect();
+          burst(r.left + r.width/2, r.top + r.height/2, 14);
+          var card = btn.closest(".dish");
+          if(card) flyToCart(card.querySelector(".ph img") || btn);
+        }
       });
 
-      /* Filtros del menú */
+      /* Aceternity: spotlight + tilt 3D en las tarjetas del menú */
+      if(!reduceMotion && window.matchMedia("(hover:hover)").matches){
+        grid.addEventListener("mousemove", function(e){
+          var card = e.target.closest(".dish"); if(!card) return;
+          var r = card.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+          card.style.setProperty("--mx", (px*100) + "%"); card.style.setProperty("--my", (py*100) + "%");
+          card.style.transform = "translateY(-4px) perspective(900px) rotateY(" + ((px-.5)*5) + "deg) rotateX(" + ((.5-py)*5) + "deg)";
+        });
+        grid.addEventListener("mouseout", function(e){
+          var card = e.target.closest(".dish"); if(card) card.style.transform = "";
+        });
+      }
+
+      /* Filtros + buscador del menú */
+      var activeFilter = "all";
+      function applyFilters(){
+        var q = document.getElementById("menuSearch").value.trim().toLowerCase();
+        var visible = 0;
+        document.querySelectorAll(".dish").forEach(function(card){
+          var item = MENU.find(function(m){ return m.id === card.querySelector("[data-stepper]").dataset.stepper; });
+          var okCat = activeFilter === "all" || card.dataset.cat === activeFilter;
+          var okQ = !q || (item.name + " " + item.desc).toLowerCase().indexOf(q) !== -1;
+          card.style.display = (okCat && okQ) ? "" : "none";
+          if(okCat && okQ) visible++;
+        });
+        document.getElementById("noResults").classList.toggle("show", visible === 0);
+      }
       document.querySelectorAll(".filters button").forEach(function(btn){
         btn.addEventListener("click", function(){
           document.querySelectorAll(".filters button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
           btn.setAttribute("aria-pressed","true");
-          var f = btn.dataset.filter;
-          document.querySelectorAll(".dish").forEach(function(card){
-            card.style.display = (f === "all" || card.dataset.cat === f) ? "" : "none";
+          activeFilter = btn.dataset.filter;
+          applyFilters();
+        });
+      });
+      document.getElementById("menuSearch").addEventListener("input", applyFilters);
+
+      /* Chips de personalización: un solo activo por grupo */
+      document.querySelectorAll(".opt-group").forEach(function(group){
+        group.querySelectorAll("button").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            group.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+            btn.setAttribute("aria-pressed","true");
+            btn.classList.remove("step-pop"); void btn.offsetWidth; btn.classList.add("step-pop");
           });
         });
       });
+      function chosenOpts(){
+        var out = [];
+        document.querySelectorAll(".opt-group").forEach(function(group){
+          var active = group.querySelector('button[aria-pressed="true"]');
+          if(active) out.push(group.dataset.optGroup + ": " + active.textContent.trim());
+        });
+        return out;
+      }
+
+      /* Selector de mesa */
+      var chosenMesa = "Mesa 5 · Terraza";
+      document.querySelectorAll("#mesaGrid button[data-mesa]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          document.querySelectorAll("#mesaGrid button").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+          btn.setAttribute("aria-pressed","true");
+          chosenMesa = btn.dataset.mesa;
+          var r = btn.getBoundingClientRect();
+          burst(r.left + r.width/2, r.top + r.height/2, 10);
+        });
+      });
+
+      /* Drawer del pedido (diálogo lateral) */
+      var drawer = document.getElementById("cartDrawer"), backdrop = document.getElementById("drawerBackdrop");
+      function openDrawer(){
+        drawer.classList.add("open"); backdrop.classList.add("open");
+        drawer.setAttribute("aria-hidden","false");
+        document.getElementById("stickyBar").classList.remove("show");
+      }
+      function closeDrawer(){
+        drawer.classList.remove("open"); backdrop.classList.remove("open");
+        drawer.setAttribute("aria-hidden","true");
+        renderCart();
+      }
+      document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+      document.getElementById("drawerGo").addEventListener("click", closeDrawer);
+      document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeDrawer(); });
 
       /* Enviar pedido por WhatsApp */
       document.getElementById("orderForm").addEventListener("submit", function(e){
@@ -805,6 +1136,7 @@
           }
         });
         lines.push("Total: " + money(t.total));
+        chosenOpts().forEach(function(o){ lines.push(o); });
         if(name) lines.push("Nombre: " + name);
         if(notes) lines.push("Notas: " + notes);
         window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
@@ -837,14 +1169,38 @@
           "Hora: " + time
         ];
         if(zone) lines.push("Zona: " + zone);
+        if(chosenMesa) lines.push("Mesa elegida: " + chosenMesa);
         if(notes) lines.push("Notas: " + notes);
         window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
       });
 
-      /* Píldora de pedido y botones de Wallet */
-      document.getElementById("cartPill").addEventListener("click", function(){
-        document.getElementById("pedido").scrollIntoView({ behavior:"smooth" });
+      /* Píldora de pedido: abre el drawer lateral */
+      document.getElementById("cartPill").addEventListener("click", openDrawer);
+
+      /* Lealtad interactiva: vista previa del quinto sello + barra de progreso */
+      var loyalFilled = false;
+      document.getElementById("nextStamp").addEventListener("click", function(){
+        var stamp = this;
+        var r = stamp.getBoundingClientRect();
+        burst(r.left + r.width/2, r.top + r.height/2, 26);
+        if(!loyalFilled){
+          loyalFilled = true;
+          stamp.classList.add("on"); stamp.classList.remove("next");
+          document.getElementById("loyalProgress").style.width = "100%";
+          showToast("Vista previa: así se llena tu tarjeta en la próxima visita y el café va por la casa.");
+        } else {
+          loyalFilled = false;
+          stamp.classList.remove("on"); stamp.classList.add("next");
+          document.getElementById("loyalProgress").style.width = "80%";
+          showToast("Tu tarjeta real sigue en 4 de 5: te falta 1 visita para tu café gratis.");
+        }
       });
+      if("IntersectionObserver" in window){
+        var lp = new IntersectionObserver(function(en){
+          if(en[0].isIntersecting){ document.getElementById("loyalProgress").style.width = "80%"; lp.disconnect(); }
+        }, { threshold:.4 });
+        lp.observe(document.getElementById("loyalProgress"));
+      } else { document.getElementById("loyalProgress").style.width = "80%"; }
       var toastTimer = null;
       function showToast(msg){
         var toast = document.getElementById("toast");
